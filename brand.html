@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brand Designs - Forge Studios</title>
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+      integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <header id="hero">
+      <nav class="navbar">
+        <div class="container">
+          <h1 id="logo">
+            <a href="index.html">
+              <img src="./assets/logo.png" alt="Your Logo" />
+            </a>
+          </h1>
+          <ul class="nav-menu">
+            <li><a class="nav-link" href="#">CONTACT</a></li>
+            <li><a class="nav-link" href="#">BLOG</a></li>
+            <li>
+              <a
+                class="nav-link btn btn-primary"
+                href="assets/Subhan_Yousaf_Resume.pdf"
+                download
+              >
+                RESUME <i class="fas fa-arrow-right"></i>
+              </a>
+            </li>
+            <div class="theme-switch">
+              <input type="checkbox" id="switch" />
+              <label class="toggle-icons" for="switch">
+                <img class="moon" src="assets/moon.svg" />
+                <img class="sun" src="assets/sun.svg" />
+              </label>
+            </div>
+          </ul>
+          <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+      </nav>
+
+      <section class="header-container">
+        <img
+          class="profile-image"
+          src="assets/profile-image.webp"
+          alt=""
+        />
+        <h1>Hi I'm Subhan Yousaf</h1>
+
+        <div class="content-text">
+          <h2>Building digital</h2>
+          <h2>products, brands, and experience.</h2>
+          <p>
+            Shopify designer and developer building conversion-focused
+            e-commerce experiences with integrated brand strategy and social
+            media marketing.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/923184469682?text=Hi%2C%20I%27m%20interested%20in%20your%20Shopify%20design%20and%20development%20services"
+          class="btn btn-secondary"
+          target="_blank"
+        >
+          Connect With Me
+        </a>
+      </section>
+    </header>
+
+    <!-- Brand Content Section (Dynamic) -->
+    <section class="container" id="brand-showcase">
+      <div class="content-text">
+        <h2 id="brand-name">Loading Brand...</h2>
+        <div id="brand-carousel" class="carousel">
+          <!-- Images will be inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer">
+      <div class="container">
+        <a href="mailto:subhany6911@gmail.com">subhany6911@gmail.com</a>
+        <div class="social">
+          <a href="#" target="_blank"
+            ><img src="./assets/facebook-icon.svg" alt="Facebook"
+          /></a>
+          <a href="#" target="_blank"
+            ><img src="./assets/twitter-icon.svg" alt="Twitter"
+          /></a>
+          <a href="#" target="_blank"
+            ><img src="./assets/linkedin-icon.svg" alt="Linkedin"
+          /></a>
+          <a href="#" target="_blank"
+            ><img src="./assets/github-icon.svg" alt="GitHub"
+          /></a>
+          <a href="#" target="_blank"
+            ><img src="./assets/hashnode-icon.svg" alt="Hashnode"
+          /></a>
+        </div>
+        <div class="attribution">
+          <a
+            href="https://github.com/CommunityPro/portfolio-html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://user-images.githubusercontent.com/62628408/157202263-9174da24-b19a-4017-9b7c-a1d26ae8f014.svg"
+              alt="attribution"
+              width="150px"
+            />
+          </a>
+        </div>
+        <p>
+          Copyright &copy; Forge Studios <span id="datee"></span>, All rights
+          reserved
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const brandData = {
+        'brand-one': {
+          name: 'Brand One',
+          images: [
+            'assets/brands/brand-one/design1.png',
+            'assets/brands/brand-one/design2.png',
+            'assets/brands/brand-one/design3.png'
+          ]
+        },
+        'brand-two': {
+          name: 'Brand Two',
+          images: [
+            'assets/brands/brand-two/design1.png',
+            'assets/brands/brand-two/design2.png'
+          ]
+        },
+        'brand-three': {
+          name: 'Brand Three',
+          images: [
+            'assets/brands/brand-three/design1.png'
+          ]
+        }
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const brandKey = urlParams.get('brand');
+      const brand = brandData[brandKey];
+
+      if (brand) {
+        document.getElementById('brand-name').innerText = brand.name;
+        const carousel = document.getElementById('brand-carousel');
+        brand.images.forEach((imgSrc) => {
+          const img = document.createElement('img');
+          img.src = imgSrc;
+          img.alt = `${brand.name} design`;
+          img.style = 'max-width: 100%; margin: 10px 0; border-radius: 10px;';
+          carousel.appendChild(img);
+        });
+      } else {
+        document.getElementById('brand-name').innerText = 'Brand not found';
+      }
+    </script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
